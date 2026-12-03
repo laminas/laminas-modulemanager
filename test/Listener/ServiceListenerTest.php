@@ -23,6 +23,7 @@ use ReflectionProperty;
 use stdClass;
 
 use function array_keys;
+use function spl_object_id;
 use function sprintf;
 
 #[CoversClass(ServiceListener::class)]
@@ -227,6 +228,31 @@ final class ServiceListenerTest extends TestCase
         $configListener->setMergedConfig($config);
         $this->event->setConfigListener($configListener);
         $this->assertServiceManagerConfiguration();
+    }
+
+    public function testNumericServiceManagerNameDoesNotCollideWithObjectId(): void
+    {
+        $name          = (string) spl_object_id($this->services);
+        $namedServices = new ServiceManager();
+        $this->services->setService($name, $namedServices);
+        $this->listener->addServiceManager(
+            $name,
+            'named_services',
+            ServiceProviderInterface::class,
+            'getServiceConfig'
+        );
+
+        $directService = new stdClass();
+        $namedService  = new stdClass();
+        $this->configListener->setMergedConfig([
+            'service_manager' => ['services' => ['direct' => $directService]],
+            'named_services'  => ['services' => ['named' => $namedService]],
+        ]);
+
+        $this->listener->onLoadModulesPost($this->event);
+
+        self::assertSame($directService, $this->services->get('direct'));
+        self::assertSame($namedService, $namedServices->get('named'));
     }
 
     /** @psalm-return array<string, array<int, scalar|array<int, string>|object|null>> */

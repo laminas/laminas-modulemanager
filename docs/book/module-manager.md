@@ -164,7 +164,7 @@ interfaces specified live in the `Laminas\ModuleManager\Feature` namespace) , an
 optionally define to provide configuration.
 
 Plugin Manager | Config Key | Interface | Module Method
----------------|------------|-----------|--------------
+--------------- | ------------ | ----------- | --------------
 `Laminas\Mvc\Controller\ControllerManager` | `controllers` | `ControllerProviderInterface` | `getControllerConfig`
 `Laminas\Mvc\Controller\PluginManager` | `controller_plugins` | `ControllerPluginProviderInterface` | `getControllerPluginConfig`
 `Laminas\Filter\FilterPluginManager` | `filters` | `FilterProviderInterface` | `getFilterConfig`
@@ -184,7 +184,7 @@ Configuration follows the examples in the ServiceManager
 As a brief recap, the following configuration keys and values are allowed:
 
 Config Key | Allowed values
------------|---------------
+----------- | ---------------
 `services` | service name/instance pairs (these should likely be defined only in `Module` classes
 `invokables` | service name/class name pairs of classes that may be invoked without constructor arguments (deprecated with laminas-servicemanager v3; use the `InvokableFactory` instead)
 `factories` | service names pointing to factories. Factories may be any PHP callable, or a string class name of a class implementing `Laminas\ServiceManager\FactoryInterface`, or of a class implementing the `__invoke` method (if a callable is used, it should be defined only in `Module` classes)
