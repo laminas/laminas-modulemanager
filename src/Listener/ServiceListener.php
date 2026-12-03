@@ -76,6 +76,8 @@ class ServiceListener implements ServiceListenerInterface
         if (is_string($serviceManager)) {
             $smKey = $serviceManager;
         } elseif ($serviceManager instanceof ServiceManager) {
+            // spl_object_hash() is deprecated as of PHP 8.6; prefix IDs to avoid numeric service-name collisions.
+            // @see https://www.php.net/manual/en/function.spl-object-hash.php
             $smKey = 'object:' . spl_object_id($serviceManager);
         } else {
             throw new Exception\RuntimeException(sprintf(
