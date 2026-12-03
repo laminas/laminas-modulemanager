@@ -579,12 +579,6 @@
     </InvalidCast>
     <MixedArgument>
       <code><![CDATA[$config]]></code>
-      <code><![CDATA[$configObject]]></code>
-      <code><![CDATA[$configObject]]></code>
-      <code><![CDATA[$configObject]]></code>
-      <code><![CDATA[$configObjectCheck]]></code>
-      <code><![CDATA[$configObjectCheck]]></code>
-      <code><![CDATA[$configObjectCheck]]></code>
     </MixedArgument>
     <MixedArrayAccess>
       <code><![CDATA[$config['ini']]]></code>

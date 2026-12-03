@@ -19,7 +19,6 @@ use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 use function count;
-use function spl_object_hash;
 
 #[CoversClass(ConfigListener::class)]
 #[CoversClass(AbstractListener::class)]
@@ -138,7 +137,7 @@ final class ConfigListenerTest extends AbstractListenerTestCase
 
         // Test as object
         $configObject = $configListener->getMergedConfig();
-        self::assertSame(spl_object_hash($configObjectCheck), spl_object_hash($configObject));
+        self::assertSame($configObjectCheck, $configObject);
         self::assertSame('loaded', $configObject->ini);
         self::assertSame('loaded', $configObject->php);
         self::assertSame('loaded', $configObject->xml);
@@ -166,7 +165,7 @@ final class ConfigListenerTest extends AbstractListenerTestCase
 
         // Test as object
         $configObject = $configListener->getMergedConfig();
-        self::assertSame(spl_object_hash($configObjectCheck), spl_object_hash($configObject));
+        self::assertSame($configObjectCheck, $configObject);
         self::assertSame('loaded', $configObject->ini);
         self::assertSame('loaded', $configObject->php);
         self::assertSame('loaded', $configObject->xml);
@@ -196,7 +195,7 @@ final class ConfigListenerTest extends AbstractListenerTestCase
 
         // Test as object
         $configObject = $configListener->getMergedConfig();
-        self::assertSame(spl_object_hash($configObjectCheck), spl_object_hash($configObject));
+        self::assertSame($configObjectCheck, $configObject);
         self::assertSame('loaded', $configObject->ini);
         self::assertSame('loaded', $configObject->php);
         self::assertSame('loaded', $configObject->xml);
